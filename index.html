@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة المونتاج والتصميم الشاملة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #584968;
+            --secondary: #2575fc;
+            --accent: #ff4e50;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        .card-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .card-header p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 78, 80, 0.4);
+            position: relative;
+            z-index: 1;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 78, 80, 0.6);
+        }
+        
+        .card-body {
+            padding: 40px 30px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            border-top: 5px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-card h3 i {
+            margin-left: 10px;
+            font-size: 1.6rem;
+        }
+        
+        .feature-list {
+            list-style: none;
+        }
+        
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+            position: relative;
+            padding-right: 25px;
+            font-size: 1rem;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-list li::before {
+            content: "✓";
+            position: absolute;
+            right: 0;
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .programs-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .programs-section h2 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+        
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+        
+        .program-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 4px solid var(--secondary);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        
+        .program-item:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        .pricing-section {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-section::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+        
+        .pricing-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .pricing-card {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 25px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .price-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .old-price {
+            font-size: 1.5rem;
+            text-decoration: line-through;
+            opacity: 0.8;
+        }
+        
+        .new-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .discount-badge {
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+        
+        .price-note {
+            margin-top: 15px;
+            font-size: 1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .compatibility {
+            text-align: center;
+            background: var(--light);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .compatibility h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .compatibility p {
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--dark), #343a40);
+            color: white;
+            border-radius: 15px;
+        }
+        
+        .footer h2 {
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+        
+        .footer p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* أنماط نافذة اختيار الرقم */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .phone-modal {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            transform: translateY(30px);
+            transition: transform 0.4s ease;
+            text-align: center;
+        }
+        
+        .modal-overlay.active .phone-modal {
+            transform: translateY(0);
+        }
+        
+        .phone-modal h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .phone-modal p {
+            margin-bottom: 25px;
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .phone-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .phone-option {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 18px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .phone-option:hover {
+            background: #e9ecef;
+            transform: translateY(-3px);
+        }
+        
+        .phone-option.selected {
+            border-color: var(--primary);
+            background: rgba(106, 17, 203, 0.05);
+        }
+        
+        .phone-option i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-left: 15px;
+        }
+        
+        .phone-details {
+            text-align: right;
+            flex-grow: 1;
+        }
+        
+        .phone-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .phone-number {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .modal-button {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .confirm-button {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .confirm-button:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .cancel-button {
+            background: #f8f9fa;
+            color: #666;
+        }
+        
+        .cancel-button:hover {
+            background: #e9ecef;
+        }
+        
+        /* أنماط أزرار التواصل في الفوتر */
+        .contact-options {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-button {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+            min-width: 200px;
+            justify-content: center;
+        }
+        
+        .contact-button:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .contact-button i {
+            margin-left: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .whatsapp-button {
+            background: rgba(37, 211, 102, 0.2);
+            border-color: rgba(37, 211, 102, 0.4);
+        }
+        
+        .whatsapp-button:hover {
+            background: rgba(37, 211, 102, 0.3);
+        }
+        
+        .call-button {
+            background: rgba(52, 152, 219, 0.2);
+            border-color: rgba(52, 152, 219, 0.4);
+        }
+        
+        .call-button:hover {
+            background: rgba(52, 152, 219, 0.3);
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .card-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .card-header p {
+                font-size: 1.1rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .card-header {
+                padding: 20px;
+            }
+            
+            .card-body {
+                padding: 25px 20px;
+            }
+            
+            .programs-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .price-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+            
+            .contact-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .contact-button {
+                width: 100%;
+                max-width: 280px;
+            }
+        } 
+        
+        @media (max-width: 480px) {
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-card {
+                padding: 20px;
+            }
+            
+            .new-price {
+                font-size: 2rem;
+            }
+            
+            .phone-modal {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h1>🎬🔥 ابدأ رحلتك في عالم المونتاج والتصميم</h1>
+                <p>كل ما تحتاجه لتبدأ في عالم الفريلانس وتقديم خدمات المونتاج والتصميم في مكان واحد</p>
+                <a href="#contact" class="cta-button">🚀 ابدأ الآن واحصل على المكتبة</a>
+            </div>
+            
+            <div class="card-body">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3><i class="fas fa-palette"></i> مكتبة التصميم الشاملة</h3>
+                        <ul class="feature-list">
+                            <li>450+ لوجو احترافي</li>
+                            <li>400+ ستايل فوتوشوب</li>
+                            <li>300+ كارت شخصي وبزنس</li>
+                            <li>50+ موك أب لعرض أعمالك</li>
+                            <li>600+ فرش فوتوشوب</li>
+                            <li>3500+ صورة بدقة 4K</li>
+                            <li>3000+ بريسيت للهاتف والحاسوب</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3><i class="fas fa-video"></i> مكتبة مونتاج متكاملة</h3>
+                        <ul class="feature-list">
+                            <li>200+ جنريك أعراس</li>
+                            <li>300+ جنريك سينما ومناسبات</li>
+                            <li>150+ لوجو ثلاثي الأبعاد متحرك</li>
+                            <li>5000+ انتقالات احترافية</li>
+                            <li>3000+ فلتر سينمائي (LUTs)</li>
+                            <li>100+ فيديو فوتاج 4K</li>
+                            <li>350 عنصر موسيقي حقيقي</li>
+                        </ul>
+                    </div>
+                    <div class="feature-card">
+                        <h3><i class="fas fa-gift"></i> دروس و موارد اضافية قيمة</h3>
+                        <ul class="feature-list">
+                              <li>دروس احترافية في جميع البرامج</li>
+                              <li>دورات تعليمية شاملة</li>
+                              <li>كتاب إلكتروني بـ 620 موقع مفيد</li> 
+                              <li>برامج استرجاع الملفات المحذوفة</li>
+                               <li>25,000 خط عربي وإنجليزي</li>
+                              <li>تطبيقات هاتف pro مفعلة </li>
+                              <li>دعم متكامل للويندوز والماك</li> 
+                        </ul>
+                    </div>
+                    
+                </div>
+                
+                <div class="programs-section">
+                    <h2>🛠 البرامج المتوفرة في المكتبة</h2>
+                    <div class="programs-grid">
+                        <div class="program-item">Adobe After Effects</div>
+                        <div class="program-item">Adobe Photoshop</div>
+                        <div class="program-item">Adobe Premiere Pro</div>
+                        <div class="program-item">Adobe Illustrator</div>
+                        <div class="program-item">DaVinci Resolve Studio</div>
+                        <div class="program-item">Filmora 13</div>
+                        <div class="program-item">Adobe Lightroom</div>
+                        <div class="program-item">Adobe Audition</div>
+                    </div>
+                </div>
+                
+                <div class="pricing-section">
+                    <h2 class="pricing-title">💰 العرض الخاص لفترة محدودة</h2>
+                    <div class="pricing-card">
+                        <div class="price-container">
+                            <span class="old-price">5700 دج</span>
+                            <span class="new-price">2900 دج</span>
+                        </div>
+                    </div>
+                    <p class="price-note">التوصيل مجاني  | العرض لفترة محدودة</p>
+                </div>
+                
+                <div class="compatibility">
+                    <h3>💻 المكتبة متوافقة مع جميع الأنظمة</h3>
+                    <p>Windows & Mac | Android & iOS</p>
+                </div>
+                
+                <div class="footer" id="contact">
+                    <h2>📞 تواصل معنا الآن</h2>
+                    <p>اختر طريقة التواصل التي تناسبك للحصول على مكتبة المونتاج والتصميم الشاملة</p>
+                    
+                    <div class="contact-options">
+                        <a href="https://wa.me/0549655763" class="contact-button whatsapp-button" target="_blank">
+                            <i class="fab fa-whatsapp"></i> تواصل عبر الواتساب
+                        </a>
+                        <a href="tel:0698684890" class="contact-button call-button">
+                            <i class="fas fa-phone-alt"></i> اتصل بنا الآن
+                        </a>
+                    </div>
+                    
+                    <p style="margin-top: 25px; font-size: 0.9rem; opacity: 0.7;">
+                        أو يمكنك اختيار الرقم المناسب لك من القائمة أعلاه
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة اختيار الرقم -->
+    <div class="modal-overlay" id="phoneModal">
+        <div class="phone-modal">
+            <h2>📞 اختر رقم للتواصل</h2>
+            <p>اختر الرقم الذي تفضل التواصل عبره وسيتم فتح محادثة واتساب مباشرة</p>
+            
+            <div class="phone-options">
+                <div class="phone-option" onclick="selectPhoneOption(this)" data-phone="0549655763">
+                    <i class="fas fa-mobile-alt"></i>
+                    <div class="phone-details">
+                        <div class="phone-name">الرقم الأول (واتساب)</div>
+                        <div class="phone-number">0549655763</div>
+                    </div>
+                </div>
+                
+                <div class="phone-option" onclick="selectPhoneOption(this)" data-phone="0698684890">
+                    <i class="fas fa-phone-alt"></i>
+                    <div class="phone-details">
+                        <div class="phone-name">الرقم الثاني (مكالمة)</div>
+                        <div class="phone-number">0698684890</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-actions">
+                <button class="modal-button confirm-button" onclick="openSelectedWhatsApp()">فتح الواتساب</button>
+                <button class="modal-button cancel-button" onclick="hidePhoneModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedPhoneNumber = '';
+        
+        // دالة لعرض نافذة اختيار الرقم
+        function showPhoneModal() {
+            document.getElementById('phoneModal').classList.add('active');
+            selectedPhoneNumber = ''; // إعادة تعيين الاختيار
+        }
+        
+        // دالة لإخفاء نافذة اختيار الرقم
+        function hidePhoneModal() {
+            document.getElementById('phoneModal').classList.remove('active');
+        }
+        
+        // دالة لاختيار رقم الهاتف
+        function selectPhoneOption(element) {
+            // إزالة التحديد من جميع الخيارات
+            document.querySelectorAll('.phone-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // إضافة التحديد للخيار المختار
+            element.classList.add('selected');
+            
+            // حفظ الرقم المختار
+            selectedPhoneNumber = element.getAttribute('data-phone');
+        }
+        
+        // دالة لفتح رابط الواتساب بالرقم المختار
+        function openSelectedWhatsApp() {
+            if (!selectedPhoneNumber) {
+                alert('يرجى اختيار رقم للتواصل');
+                return;
+            }
+            
+            // رسالة جاهزة
+            const message = "مرحباً، أريد الحصول على مكتبة المونتاج والتصميم الشاملة";
+            
+            // إنشاء رابط الواتساب
+            const whatsappURL = `https://wa.me/${selectedPhoneNumber}?text=${encodeURIComponent(message)}`;
+            
+            // فتح الرابط في نافذة جديدة
+            window.open(whatsappURL, '_blank');
+            
+            // إخفاء النافذة
+            hidePhoneModal();
+        }
+        
+        // إغلاق النافذة عند النقر خارجها
+        document.getElementById('phoneModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hidePhoneModal();
+            }
+        });
+        
+        // إضافة تأثيرات تفاعلية بسيطة
+        document.addEventListener('DOMContentLoaded', function() {
+            // تأثير التمرير السلس للروابط
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // إضافة تأثيرات للبطاقات عند التمرير
+            const featureCards = document.querySelectorAll('.feature-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            featureCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
